@@ -1,66 +1,51 @@
 # Meayu
 
-**Make something for someone.**
+**A platform direction for personalized digital experiences.**
 
-Meayu turns what you know about someone into something made specifically for them.
+Meayu is evolving from its original creator-facing experience builder into an extensible, API-first platform for creating and delivering experiences tailored to people, contexts and organizations. The current public landing page remains focused on making something for someone.
 
-You provide the person, the context, and the things that matter. Meayu organizes them into a personal digital experience that you can review, approve, and share.
+[Open Meayu](https://meayu.vercel.app/)
 
-## Core idea
+![Meayu public landing page](docs/portfolio/meayu-public-2026-12-29.jpg)
 
-> You provide the meaning. Meayu makes something from it.
+*Actual public homepage, captured December 29, 2026. The older creator-facing product is shown, not the proposed platform.*
 
-The fundamental transformation is:
+## Current implementation
 
-**Knowledge → Selection → Composition → Experience**
+The default branch contains a Next.js application with a marketing site, authentication, creator workspace, people list/detail routes and a validated server action for creating a person using Supabase. These are source-level capabilities; complete live account, database and recipient flows were not exercised in this review.
 
-The creator supplies the personal meaning and approved material. Meayu handles the work of organizing, presenting, and delivering the resulting experience.
+| Area | Current status |
+| --- | --- |
+| Creator entry and workspace | Source implemented |
+| Person/context records | Create, list and detail paths present |
+| Experiences, asset workflows and publishing | Intended MVP scope; not established as complete |
+| API-first platform capabilities | Approved product direction, not shipped |
+| AI-assisted composition | Future optional capability, not a core prerequisite |
 
-## MVP
+## Product direction
 
-The first version focuses on:
+```mermaid
+flowchart LR
+    C[Approved context] --> S[Selection and composition]
+    S --> R[Review and approve]
+    R --> P[Publish]
+    P --> E[Personalized experience]
+```
 
-**Create → Prepare → Review → Approve → Publish → Experience**
+The intended workflow is create → prepare → review → approve → publish → experience. The platform direction extends this concept to organizations and developers through explicit interfaces, with appropriate permission and privacy boundaries. Google AI through an AI Gateway is a proposed integration; the current repository does not demonstrate that integration.
 
-Creators can:
+## Local development
 
-- create a person
-- add memories, messages, interests, and notes
-- upload photos
-- create an experience
-- preview and edit it
-- approve a version
-- publish it
-- share a private link
+Node.js 22 or later, npm, Next.js, React, TypeScript and Supabase. Configure an isolated Supabase environment using `.env.example`. Do not commit populated environment files or personal records.
 
-Recipients do not need an account.
+```sh
+npm ci
+npm run dev
+npm run build
+```
 
-## Architecture
+## Verification and stage
 
-Meayu is a modular monolith built with:
+[Source reviewed at c60aad7](https://github.com/JJTGG/meayu/commit/c60aad7f662c13c9a7d75a7ba068b353104d63c5). The public homepage loaded on December 29, 2026. No GitHub Actions runs were listed; no production database writes or authentication tests were performed.
 
-- Next.js
-- React
-- TypeScript
-- Supabase PostgreSQL
-- Supabase Auth
-- Supabase Storage
-- Vercel
-
-The application is organized around:
-
-- people
-- context
-- assets
-- events
-- experiences
-- publishing
-- delivery
-
-Intelligence is optional and is not required for the core product.
-
-## Current status
-
-V0 — Foundation.
-
-The project is being built incrementally, one verified slice at a time.
+**Foundation / platform repositioning.** The broader specification and implementation remain separate from the deployed creator-facing foundation.
